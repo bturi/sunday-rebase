@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F4EE">
+<title>The Sunday Rebase · Issue 17 · 20 December 2026</title>
+<link rel="icon" href="../favicon.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F6F4EE; --bg-2:#EFECE4; --bg-3:#E5E1D6;
+    --fg:#1C1D2A; --fg-dim:#3E4159; --muted:#6B7088; --line:#DAD6CB; --line-2:#C8C3B4;
+    --blue:#2B5BD7; --purple:#6E3FD0; --green:#3F7A12; --red:#C42F52; --orange:#C05F16; --yellow:#8A6410; --cyan:#1274A0; --pink:#B23F86;
+    --display:"Inter Tight",Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:64px; --s6:96px;
+  }
+  [data-theme="dark"]{
+    --bg:#1A1B26; --bg-2:#1F2233; --bg-3:#262A3E;
+    --fg:#D4DBF3; --fg-dim:#AEB7DA; --muted:#8B94B3; --line:#2B3048; --line-2:#3A4062;
+    --blue:#7AA2F7; --purple:#BB9AF7; --green:#9ECE6A; --red:#F7768E; --orange:#FF9E64; --yellow:#E0AF68; --cyan:#7DCFFF; --pink:#F0A6D4;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:64px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.7 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  p{text-wrap:pretty}
+  a{color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--blue) 45%,transparent)}
+  a:hover{color:var(--cyan);text-decoration-color:currentColor}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:2px}
+  code{font:0.88em var(--mono);background:var(--bg-3);padding:1px 5px;border-radius:3px}
+  h1,h2,h3,h4{margin:0;font-family:var(--display);font-weight:600;letter-spacing:-0.02em;text-wrap:balance}
+  q{quotes:"\201C" "\201D";color:var(--yellow)}
+  .wrap{max-width:680px;margin:0 auto;padding:0 20px}
+
+  /* mosaic bands: side-by-side sections on wide screens */
+  .band{max-width:1200px;margin:0 auto;padding:0 24px}
+  .band>*{min-width:0}
+  .band+.band{border-top:1px solid var(--line-2);margin-top:var(--s4);padding-top:var(--s4)}
+  .band .page{margin-top:0}
+  @media (max-width:1099px){.band>*+*{margin-top:var(--s5)}}
+  @media (min-width:1100px){
+    .band{display:grid;column-gap:0}
+    .band-front{grid-template-columns:minmax(0,1.6fr) minmax(0,.9fr)}
+    .band-3{grid-template-columns:repeat(3,1fr)}
+    .band-2{grid-template-columns:1.15fr 1fr}
+    .band>*+*{border-left:1px solid var(--line);padding-left:36px}
+    .band>*:not(:last-child){padding-right:36px}
+    .band .page{margin-top:0}
+    .band .page .pagehead{margin-bottom:var(--s3)}
+    .band article.main h3{font-size:21px;line-height:1.25}
+    .band .standfirst{font-size:15.5px;line-height:1.55}
+    .band ul.related li{font-size:14px}
+    .band article.river{margin-top:var(--s3);padding-top:var(--s2)}
+    .band article.river h4{font-size:16.5px}
+    .band article.river p{font-size:14.5px}
+    .band .also{margin-top:var(--s3);padding-top:var(--s2);font-size:14px}
+    .band .columns{grid-template-columns:1fr;gap:var(--s3)}
+    .band .column:first-child{grid-column:auto;padding-bottom:var(--s3)}
+    .band .column:first-child h3{font-size:19px}
+    .band .column:first-child p{font-size:15.5px}
+    .band .episode{grid-template-columns:1fr;gap:var(--s1)}
+    .band .episode h3{font-size:18px}
+    .band .finally h3{font-size:18px}
+    .band .finally p{font-size:15px}
+    .band table.data{font-size:12px}
+    .band table.data td.bar{width:26%}
+  }
+
+  /* front-right stack */
+  .band-front{margin-top:var(--s5)}
+  .front-right .secondaries{display:block;margin-top:0;padding-top:0;border-top:0}
+  .front-right .story{margin-bottom:var(--s3)}
+  .front-right .numbers{grid-template-columns:1fr 1fr;gap:var(--s2);margin-top:var(--s2);padding:var(--s2) 0 0;border-bottom:0}
+  .front-right .numbers .n{font-size:20px}
+  @media (min-width:1100px){
+    .front-right .story{border-top:2px solid var(--c);padding-top:var(--s2)}
+    .band-front .lead h1{font-size:clamp(32px,3.6vw,42px)}
+  }
+
+  .c-models{--c:var(--purple)} .c-tools{--c:var(--blue)} .c-security{--c:var(--red)} .c-money{--c:var(--green)}
+  .c-opinion{--c:var(--yellow)} .c-audio{--c:var(--orange)} .c-back{--c:var(--cyan)} .c-wire{--c:var(--pink)} .c-finally{--c:var(--pink)} .c-neutral{--c:var(--fg-dim)}
+
+  /* progress + ticker + masthead */
+  #progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:20;background:linear-gradient(90deg,var(--blue),var(--purple),var(--cyan))}
+  .newer{text-align:center;font:12.5px/1.6 var(--mono);color:var(--fg-dim);padding:10px 20px;background:var(--bg-2);border-bottom:1px solid var(--line)}
+  .newer[hidden]{display:none}
+  .newer a{font-weight:600}
+  .ticker{text-align:center;font:12.5px/1.6 var(--mono);color:var(--muted);padding:14px 20px;border-bottom:1px solid var(--line)}
+  .ticker b{color:var(--orange);font-weight:600}
+  .masthead{text-align:center;padding:var(--s5) 20px var(--s4)}
+  .masthead .the{font:600 12px/1 var(--mono);letter-spacing:.55em;color:var(--muted);margin:0 0 12px .55em}
+  .logo{display:inline-block;margin:0;font:11px/1.05 var(--mono);white-space:pre;text-align:left;color:var(--blue);background:linear-gradient(90deg,var(--blue) 0%,var(--purple) 55%,var(--cyan) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .logo-text{display:none;margin:0;font:800 44px/1 var(--display);letter-spacing:-0.04em;color:var(--blue);background:linear-gradient(90deg,var(--blue),var(--purple),var(--cyan));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .tagline{margin:20px 0 0;font:15px/1.5 var(--sans);color:var(--fg-dim)}
+  .dateline{margin:6px 0 0;font:12.5px/1.6 var(--mono);color:var(--muted);text-wrap:balance}
+
+  /* issue picker: the issue number in the dateline opens a list of every issue */
+  .issue-menu{position:relative;display:inline-block}
+  .issue-pick{background:none;border:0;padding:0 0 1px;margin:0;font:inherit;color:inherit;cursor:pointer;border-bottom:1px dotted currentColor}
+  .issue-pick::after{content:"▾";margin-left:5px;font-size:11px;opacity:.75}
+  .issue-pick:hover,.issue-pick[aria-expanded="true"]{color:var(--fg)}
+  .issue-list{position:absolute;left:50%;top:calc(100% + 10px);transform:translateX(-50%);z-index:30;width:max-content;min-width:260px;max-width:min(360px,calc(100vw - 24px));padding:6px;text-align:left;background:var(--bg);border:1px solid var(--line-2);border-radius:8px;box-shadow:0 14px 36px -14px rgba(0,0,0,.35),0 2px 8px rgba(0,0,0,.06);font:12.5px/1.5 var(--mono)}
+  .issue-list[hidden]{display:none}
+  .issue-list::before{content:"";position:absolute;left:calc(50% - var(--shift,0px));top:-6px;width:10px;height:10px;margin-left:-5px;background:var(--bg);border-left:1px solid var(--line-2);border-top:1px solid var(--line-2);transform:rotate(45deg)}
+  .issue-list ul{list-style:none;margin:0;padding:0;max-height:min(50vh,380px);overflow-y:auto}
+  .issue-list li a{display:block;padding:8px 10px;border-radius:5px;color:var(--fg-dim);text-decoration:none}
+  .issue-list li a:hover,.issue-list li a:focus-visible{background:var(--bg-2);color:var(--fg);outline:0}
+  .issue-list li a b{font-weight:600;color:var(--fg)}
+  .issue-list li a span{margin-left:8px;color:var(--muted)}
+  .issue-list li a em{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px;font:13px/1.4 var(--sans);font-style:normal;color:var(--muted)}
+  .issue-list a[aria-current] span::after{content:" · this one"}
+  .issue-list .all{display:block;margin:6px -6px -6px;padding:8px 16px;border-top:1px solid var(--line);border-radius:0 0 8px 8px;color:var(--muted);text-decoration:none}
+  .issue-list .all:hover{background:var(--bg-2);color:var(--fg)}
+  .rule{height:1px;background:linear-gradient(90deg,transparent,var(--blue),var(--purple),var(--cyan),transparent);opacity:.7}
+
+  /* nav */
+  nav.links{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  /* the list centres itself while it fits and scrolls from the left edge once it does not, so no item is ever clipped */
+  nav.links ul{list-style:none;margin:0 auto;padding:10px 0 10px 20px;width:max-content;max-width:100%;display:flex;flex-wrap:nowrap;overflow-x:auto;font:12.5px/1.6 var(--mono);scrollbar-width:none}
+  nav.links ul::after{content:"";flex:0 0 20px}
+  nav.links ul::-webkit-scrollbar{display:none}
+  nav.links li{white-space:nowrap}
+  nav.links li+li::before{content:"·";color:var(--line-2);margin:0 9px}
+  nav.links a{text-decoration:none;color:var(--fg-dim)}
+  nav.links a:hover{color:var(--c,var(--blue))}
+  nav.links button{background:none;border:0;color:var(--muted);font:12.5px/1.6 var(--mono);cursor:pointer;padding:0}
+  nav.links button:hover{color:var(--blue)}
+
+  /* shared editorial pieces */
+  .kicker{font:600 11.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.16em;margin:0 0 var(--s2);color:var(--c)}
+  .standfirst{margin:0 0 var(--s2);font:19px/1.55 var(--sans);font-weight:400;color:var(--fg-dim)}
+  .byline{font:12.5px/1.6 var(--mono);color:var(--muted);margin:0 0 var(--s2)}
+  .body p{margin:0 0 var(--s2)}
+  .sources{font:12.5px/1.8 var(--mono);color:var(--muted);margin-top:var(--s1)}
+  .sources a{color:var(--muted);text-decoration-color:color-mix(in srgb,var(--muted) 40%,transparent)}
+  .sources a:hover{color:var(--fg)}
+
+  /* NYT-style related links under a lead package */
+  ul.related{list-style:none;margin:var(--s2) 0 0;padding:0}
+  ul.related li{position:relative;padding:5px 0 5px 20px;font-size:15px;line-height:1.55}
+  ul.related li::before{content:"→";position:absolute;left:0;top:5px;font-family:var(--mono);color:var(--muted)}
+  ul.related a{color:var(--fg);font-weight:500;text-decoration-color:color-mix(in srgb,var(--fg) 25%,transparent)}
+  ul.related a:hover{color:var(--blue)}
+  ul.related .rs{font:12px var(--mono);color:var(--muted);margin-left:8px}
+
+  /* front */
+  .front{padding:var(--s5) 0 0}
+  .lead h1{font-size:clamp(32px,5.4vw,46px);line-height:1.1;margin-bottom:var(--s3);letter-spacing:-0.03em}
+  .lead .standfirst{font-size:20px}
+  .secondaries{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3);margin-top:var(--s5);padding-top:var(--s3);border-top:1px solid var(--line)}
+  .story{position:relative;padding-top:var(--s2);border-top:2px solid var(--c)}
+  .story h3{font-size:17px;line-height:1.3;margin-bottom:var(--s1)}
+  .story h3 a{color:inherit;text-decoration:none}
+  .story h3 a::after{content:"";position:absolute;inset:0}
+  .story:hover h3{color:var(--c)}
+  .story p{margin:0 0 var(--s1);font-size:14.5px;line-height:1.55;color:var(--fg-dim)}
+  .story .src{font:12px/1.6 var(--mono);color:var(--muted)}
+  .numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3);margin-top:var(--s5);padding:var(--s3) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .numbers .n{font:600 26px/1.1 var(--display);letter-spacing:-0.03em;font-variant-numeric:tabular-nums;padding-bottom:6px;border-bottom:2px solid var(--c);display:inline-block}
+  .numbers .l{margin-top:8px;font:12px/1.45 var(--sans);color:var(--muted)}
+
+  /* topic pages */
+  .page{margin-top:var(--s6)}
+  .pagehead{display:flex;align-items:center;gap:12px;font:600 12.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.16em;margin-bottom:var(--s4)}
+  .pagehead .hash{color:var(--muted);font-weight:500}
+  .pagehead .name{color:var(--c)}
+  .pagehead::after{content:"";flex:1;border-top:1px solid var(--line);order:1}
+  .pagehead .more{order:2;font:500 12px/1 var(--mono);color:var(--muted);letter-spacing:.04em;text-transform:none;text-decoration:none}
+  .pagehead .more:hover{color:var(--c)}
+  article.main h3{font-size:28px;line-height:1.18;margin-bottom:var(--s2)}
+  article.river{margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--line)}
+  article.river h4{font-size:19px;line-height:1.3;margin-bottom:var(--s1)}
+  article.river h4 a{color:inherit;text-decoration:none}
+  article.river h4 a:hover{color:var(--blue)}
+  article.river p{margin:0 0 var(--s1);font-size:15.5px;color:var(--fg-dim)}
+  article.river .meta{font:12.5px/1.6 var(--mono);color:var(--muted);margin:0}
+  article.river .meta a{color:var(--muted);text-decoration-color:color-mix(in srgb,var(--muted) 40%,transparent)}
+  article.river .meta a:hover{color:var(--fg)}
+  .also{margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--line);font-size:14.5px;line-height:1.7;color:var(--fg-dim)}
+  .also b{font:600 11.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.16em;color:var(--muted);margin-right:6px}
+  .figures{margin:var(--s3) 0 var(--s1);border:1px solid var(--line);background:var(--bg-2);padding:var(--s2) var(--s3)}
+  .figures h4{font:600 13px/1.4 var(--sans);margin-bottom:2px}
+  .figures .cap{margin:0 0 var(--s2);font:12.5px/1.5 var(--sans);color:var(--muted)}
+  table.data{width:100%;border-collapse:collapse;font:13px/1.4 var(--mono);font-variant-numeric:tabular-nums}
+  table.data th{text-align:left;font-weight:500;color:var(--muted);padding:4px 8px 8px 0;border-bottom:1px solid var(--line-2)}
+  table.data td{padding:6px 8px 6px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+  table.data td.dim{color:var(--muted)}
+  table.data td.num{text-align:right;white-space:nowrap;width:56px;font-weight:600}
+  table.data td.bar{width:36%}
+  table.data .b{display:block;height:6px;width:var(--w);background:var(--b1);border-radius:1px}
+  table.data .b.alt{background:var(--b2)}
+  .t-models{--b1:var(--blue);--b2:var(--purple)}
+  .t-money{--b1:var(--green);--b2:var(--orange)}
+  .legend{margin:var(--s2) 0 0;font:12px/1.6 var(--mono);color:var(--muted)}
+  .legend i{display:inline-block;width:9px;height:6px;background:var(--b1);margin-right:6px;vertical-align:1px;border-radius:1px}
+  .legend i.alt{background:var(--b2)}
+
+  /* opinion */
+  .columns{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4) var(--s4)}
+  .column .who{font:600 11.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin:0 0 var(--s1)}
+  .column .who b{color:var(--fg);font-weight:600}
+  .column h3{font-size:18px;line-height:1.3;margin-bottom:var(--s1)}
+  .column p{margin:0 0 var(--s1);font-size:15.5px;color:var(--fg-dim)}
+  .column:first-child{grid-column:1/-1;padding-bottom:var(--s4);border-bottom:1px solid var(--line)}
+  .column:first-child h3{font-size:24px;line-height:1.2}
+  .column:first-child p{font-size:17px}
+
+  /* audio */
+  .episode{display:grid;grid-template-columns:120px 1fr;gap:var(--s3)}
+  .episode .len{font:600 30px/1 var(--display);letter-spacing:-0.03em;color:var(--fg)}
+  .episode .len small{display:block;font:12px/1.6 var(--mono);color:var(--muted);margin-top:8px;font-weight:400;letter-spacing:0}
+  .episode h3{font-size:22px;line-height:1.25;margin-bottom:var(--s2)}
+  .episode p{color:var(--fg-dim)}
+
+  /* and finally */
+  .finally p{font-size:16px;color:var(--fg-dim);margin:0 0 var(--s1)}
+  .finally h3{font-size:22px;line-height:1.25;margin-bottom:var(--s2)}
+
+  /* wire */
+  .wire-body[hidden]{display:none}
+  .filters{display:flex;flex-wrap:wrap;gap:4px 14px;font:12.5px/1.6 var(--mono);margin:0 0 var(--s1)}
+  .filters button{background:none;border:0;padding:0;color:var(--muted);font:inherit;cursor:pointer}
+  .filters button::before{content:"["}
+  .filters button::after{content:"]"}
+  .filters button:hover{color:var(--fg)}
+  .filters button[aria-pressed="true"]{color:var(--fg);font-weight:600}
+  .wire ul{list-style:none;margin:0;padding:0}
+  .wire .day{font:600 11.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--muted);padding:var(--s3) 0 var(--s1)}
+  .wire .row{display:grid;grid-template-columns:76px 1fr;gap:12px;padding:8px 0;border-top:1px solid var(--line);align-items:baseline}
+  .wire .row .t{font:600 11px/1.7 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--c)}
+  .wire .row a{color:var(--fg);text-decoration:none;font-size:15px}
+  .wire .row a:hover{color:var(--c)}
+  .wire .row .s{display:block;font:12px/1.6 var(--mono);color:var(--muted)}
+  .wire .row[hidden],.wire .day[hidden]{display:none}
+
+  .kb{outline:2px solid var(--blue);outline-offset:6px;border-radius:2px}
+
+  /* colophon */
+  .colophon{margin-top:var(--s6);padding:var(--s4) 0 var(--s6);border-top:1px solid var(--line);font-size:15px;color:var(--fg-dim)}
+  .colophon p{margin:0 0 var(--s2)}
+  .colophon .keys{font:12.5px/1.8 var(--mono);color:var(--muted)}
+  .colophon .keys kbd{font:inherit;color:var(--fg);background:var(--bg-3);padding:1px 6px;border-radius:3px}
+  .colophon .end{margin-top:var(--s3);text-align:center;font:12.5px/1.6 var(--mono);color:var(--muted)}
+
+  @media (max-width:720px){
+    body{font-size:16px;line-height:1.65}
+    .logo{display:none}
+    .logo-text{display:inline-block}
+    .masthead{padding:var(--s4) 20px var(--s3)}
+    nav.links::after{content:"";position:absolute;top:0;right:0;bottom:0;width:36px;background:linear-gradient(90deg,transparent,var(--bg));pointer-events:none}
+    .page{margin-top:var(--s5)}
+    .secondaries{grid-template-columns:1fr;gap:var(--s2)}
+    .numbers{grid-template-columns:1fr 1fr;gap:var(--s2)}
+    .columns{grid-template-columns:1fr}
+    .episode{grid-template-columns:1fr;gap:var(--s1)}
+    article.main h3{font-size:24px}
+    table.data td.bar{width:28%}
+    .wire .row{grid-template-columns:68px 1fr}
+  }
+  @media print{nav.links,.filters,#progress{display:none}.logo{-webkit-text-fill-color:#000;background:none}.wire-body[hidden]{display:block}}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<div class="newer" id="newer" hidden></div>
+
+<div class="ticker"><b>top story →</b> <a href="#lead">Anthropic will stop its next Opus model from helping with pretraining research</a></div>
+
+<header class="masthead">
+  <p class="the">THE SUNDAY</p>
+<pre class="logo" aria-label="REBASE">██████╗ ███████╗██████╗  █████╗ ███████╗███████╗
+██╔══██╗██╔════╝██╔══██╗██╔══██╗██╔════╝██╔════╝
+██████╔╝█████╗  ██████╔╝███████║███████╗█████╗
+██╔══██╗██╔══╝  ██╔══██╗██╔══██║╚════██║██╔══╝
+██║  ██║███████╗██████╔╝██║  ██║███████║███████╗
+╚═╝  ╚═╝╚══════╝╚═════╝ ╚═╝  ╚═╝╚══════╝╚══════╝
+                                                </pre>
+  <p class="logo-text" aria-hidden="true">REBASE</p>
+  <p class="tagline">What the people building and paying for AI said this week</p>
+  <div class="dateline">Sunday 20 December 2026 · <span class="issue-menu"><button id="issuePick" class="issue-pick" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="issueMenu">Issue 17</button><div class="issue-list" id="issueMenu" hidden><ul id="issueList"></ul><a class="all" href="../archive.html">all issues →</a></div></span> · covers Sun 13 Dec to Sat 19 Dec · ≈ 12 min</div>
+</header>
+<div class="rule" aria-hidden="true"></div>
+
+<nav class="links" aria-label="Pages">
+  <ul>
+    <li><a href="#front">front</a></li>
+    <li class="c-models"><a href="#models">models</a></li>
+    <li class="c-tools"><a href="#tools">tools</a></li>
+    <li class="c-security"><a href="#security">security</a></li>
+    <li class="c-money"><a href="#money">money</a></li>
+    <li class="c-opinion"><a href="#opinion">opinion</a></li>
+    <li class="c-audio"><a href="#audio">audio</a></li>
+    <li class="c-back"><a href="#back">back pages</a></li>
+    <li class="c-wire"><a href="#wire">wire</a></li>
+    <li><button id="theme" type="button">[dark]</button></li>
+  </ul>
+</nav>
+
+
+<div class="band band-front" id="front">
+    <article class="lead c-security" id="lead" data-story>
+      <p class="kicker">Lead story · Security</p>
+      <h1>Anthropic will stop its next Opus model from helping with pretraining research</h1>
+      <p class="standfirst">Anthropic&#39;s next Opus model will block work on how LLMs are trained: training data, tokenizers, architectures, optimizers and scaling. Blocked requests fall back to an older Claude. Since Fable 5.2, Anthropic has also trained its public models to improve more slowly at AI research, keeping them near Opus 5.5. Its reason: algorithmic gains, which it calls compute multipliers, spread far more easily than chips. Its internal models carry no such limits. Nathan Lambert says Anthropic wants to <q>pull up the ladder on ML knowledge</q>. OpenAI said it will not pursue AI that builds its successors without humans deciding.</p>
+      <p class="byline">Anthropic · Interconnects · OpenAI · Zvi · Mon 14 to Sat 19</p>
+      <ul class="related">
+        <li><a href="https://www.anthropic.com/news/expanding-safeguards-ai-research">Anthropic: Expanding our safeguards on AI research</a><span class="rs">anthropic.com</span></li>
+        <li><a href="https://www.interconnects.ai/p/anthropics-guardrails-against-open">Nathan Lambert: Anthropic&#39;s guardrails against open science will rapidly increase AI risk</a><span class="rs">interconnects.ai</span></li>
+        <li><a href="https://openai.com/index/preserving-human-understanding">OpenAI: Preserving human understanding in the age of superintelligence</a><span class="rs">openai.com</span></li>
+        <li><a href="https://thezvi.substack.com/p/trying-to-avoid-rsi-and-misalignment">Zvi: Trying to avoid RSI and misalignment</a><span class="rs">thezvi.substack.com</span></li>
+      </ul>
+    </article>
+
+    <aside class="front-right">
+      <article class="story c-tools">
+        <p class="kicker">Tools</p>
+        <h3><a href="#tools">OpenAI&#39;s Skydive drives a Mac from live screen video</a></h3>
+        <p>OpenAI timed it reacting 17 to 26 times faster than its old screenshot-based computer use.</p>
+        <p class="src">OpenAI · Latent Space · Mon 14</p>
+      </article>
+      <article class="story c-money">
+        <p class="kicker">Money</p>
+        <h3><a href="#money">Nscale&#39;s paused campus shows how much neocloud capacity is unfunded</a></h3>
+        <p>Only about 30% of the 12.8 GW of neocloud grid load Latitude tracks is running or under contract.</p>
+        <p class="src">Latitude Media · Thu 17</p>
+      </article>
+      <article class="story c-models">
+        <p class="kicker">Models</p>
+        <h3><a href="#models">Three labs ship voice models that listen, talk and watch at once</a></h3>
+        <p>OpenAI&#39;s GPT-Live-1.2 costs $3 an hour for audio and $4.20 with video, before backend reasoning.</p>
+        <p class="src">Latent Space · OpenAI · Wed 16 to Sat 19</p>
+      </article>
+      <div class="numbers" aria-label="Figures of the week">
+        <div class="c-security"><div class="n">100+</div><div class="l">zero-days reported by five researchers and groups given Gemini Titanium for 48 hours</div></div>
+        <div class="c-money"><div class="n">$133B</div><div class="l">Samsung&#39;s planned Texas chip investment, including about $75B for three more fabs</div></div>
+        <div class="c-money"><div class="n">&lt;2%</div><div class="l">of world AI compute was smuggled into China in 2026, down from 9% in early 2025, Epoch estimates</div></div>
+        <div class="c-models"><div class="n">$4.5M</div><div class="l">spent by Epoch at API prices testing how far extra inference helps on 68 Erdős problems</div></div>
+      </div>
+    </aside>
+</div>
+
+<div class="band band-3">
+  <!-- MODELS -->
+  <section class="page c-models" id="models">
+    <h2 class="pagehead"><span class="hash">##</span><span class="name">Models</span><span class="n">4 stories</span></h2>
+    <article class="main" data-story>
+      <h3>Voice models now listen, talk and watch at the same time</h3>
+      <p class="standfirst">Three labs shipped full-duplex models this week: they listen and speak at once. Google&#39;s Gemini Live Duplex 1 debuted on Wed 16 at the top of Artificial Analysis&#39;s speech-to-speech index, at 90.9. Thinking Machines&#39; Inkling Interaction followed on Thu 17, with its API open only to design partners. OpenAI&#39;s GPT-Live-1.2 added live video on Fri 18 and hands hard requests to a backend reasoning model. OpenAI says it beat or tied every rival on 4 of 5 video tests. Artificial Analysis puts an hour of its input audio at $7.50, against $8.12 for Duplex.</p>
+      <p class="byline">Latent Space · Google DeepMind · OpenAI · Thinking Machines · Wed 16 to Sat 19</p>
+      <ul class="related">
+        <li><a href="https://latent.space/p/ainews-gpt-live-1-2/">Latent Space: Live duplex AI from OpenAI, Google and Thinking Machines</a><span class="rs">latent.space</span></li>
+        <li><a href="https://openai.com/index/introducing-gpt-live-1-2">OpenAI: Introducing GPT-Live-1.2 with full-duplex video</a><span class="rs">openai.com</span></li>
+        <li><a href="https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/">Google DeepMind: Gemini Live 1 and Gemini Live Duplex 1</a><span class="rs">deepmind.google</span></li>
+        <li><a href="https://thinkingmachines.ai/news/inkling-interaction/">Thinking Machines: Inkling Interaction</a><span class="rs">thinkingmachines.ai</span></li>
+      </ul>
+      <div class="figures">
+        <h4>Intelligence Index v5.1, selected models</h4>
+        <p class="cap">Effort setting as listed by Artificial Analysis. Bars scaled to 62. The index moved to v5.1 this week with new physics and automation tests, and Artificial Analysis says its scores are not comparable with last week&#39;s v5.0.2. Gemini Helium enters at 55, DeepSeek V4.1 Flash 1214 at 38 and Mistral 5 Flash at 37.</p>
+        <table class="data t-models">
+          <tr><th>Model</th><th>Weights</th><th>Index</th><th></th></tr>
+          <tr><td>Claude Fable 5.2 (max)</td><td class="dim">closed</td><td class="num">62</td><td class="bar"><span class="b" style="--w:100%"></span></td></tr>
+          <tr><td>GPT-6.3 Astra (max)</td><td class="dim">closed</td><td class="num">61</td><td class="bar"><span class="b" style="--w:98.4%"></span></td></tr>
+          <tr><td>Gemini 4 Neon (xhigh)</td><td class="dim">closed</td><td class="num">59</td><td class="bar"><span class="b" style="--w:95.2%"></span></td></tr>
+          <tr><td>Claude Opus 5.5 (max)</td><td class="dim">closed</td><td class="num">55</td><td class="bar"><span class="b" style="--w:88.7%"></span></td></tr>
+          <tr><td>Gemini 4 Carbon (high)</td><td class="dim">closed</td><td class="num">55</td><td class="bar"><span class="b" style="--w:88.7%"></span></td></tr>
+          <tr><td>Gemini Helium (xhigh)</td><td class="dim">closed</td><td class="num">55</td><td class="bar"><span class="b" style="--w:88.7%"></span></td></tr>
+          <tr><td>GPT-6.2 Sol (max)</td><td class="dim">closed</td><td class="num">54</td><td class="bar"><span class="b" style="--w:87.1%"></span></td></tr>
+          <tr><td>Claude Sonnet 5.5 (max)</td><td class="dim">closed</td><td class="num">52</td><td class="bar"><span class="b" style="--w:83.9%"></span></td></tr>
+          <tr><td>Gemini 4 Hydrogen (xhigh)</td><td class="dim">closed</td><td class="num">50</td><td class="bar"><span class="b" style="--w:80.6%"></span></td></tr>
+          <tr><td>Kimi K3.1 Pro</td><td class="dim">open</td><td class="num">43</td><td class="bar"><span class="b alt" style="--w:69.4%"></span></td></tr>
+          <tr><td>DeepSeek V4.1 Flash 1214 (max)</td><td class="dim">open</td><td class="num">38</td><td class="bar"><span class="b alt" style="--w:61.3%"></span></td></tr>
+          <tr><td>Mistral 5 Flash (max)</td><td class="dim">open</td><td class="num">37</td><td class="bar"><span class="b alt" style="--w:59.7%"></span></td></tr>
+          <tr><td>Muse Ember 1.1 (max)</td><td class="dim">closed</td><td class="num">37</td><td class="bar"><span class="b" style="--w:59.7%"></span></td></tr>
+          <tr><td>Amazon Ergo</td><td class="dim">open</td><td class="num">35</td><td class="bar"><span class="b alt" style="--w:56.5%"></span></td></tr>
+        </table>
+        <p class="legend"><i></i>closed weights &nbsp;<i class="alt"></i>open weights &nbsp;· Artificial Analysis leaderboard, checked Sun 20 Dec</p>
+      </div>
+    </article>
+
+    <article class="river" data-story>
+      <h4><a href="https://latent.space/p/ainews-gpt-live-1-2/">Google&#39;s Gemini Helium ties Opus 5.5 for about a third of the cost</a></h4>
+      <p>Artificial Analysis scores it 55 for $3.80 a task, against $11.99 for Opus 5.5. It makes things up more than Hydrogen did, 18% of the time against 8% at its top setting.</p>
+      <p class="meta">Latent Space · Sat 19</p>
+    </article>
+
+    <article class="river" data-story>
+      <h4><a href="https://mistral.ai/news/mistral-5/">Mistral&#39;s open Mistral 5 Flash and Nano are built to self-host</a></h4>
+      <p>Flash has 422 billion parameters, 24 billion active per token. Nano has 95 billion and runs on one Hopper GPU. Mistral cites an index score of 40.4; Artificial Analysis now lists Flash at 37.</p>
+      <p class="meta">Mistral AI · SGLang · Thu 17 to Fri 18</p>
+    </article>
+
+    <article class="river" data-story>
+      <h4><a href="https://www.anthropic.com/conjectures">Anthropic offers $100 million to test biology leads its agents found</a></h4>
+      <p>Thousands of Claude agents combed public genome and protein data for unusual patterns. Several hundred conjectures are in an open catalogue, and Anthropic&#39;s own lab has early support for four.</p>
+      <p class="meta">Anthropic · Latent Space · Thu 17 to Fri 18</p>
+    </article>
+
+    <p class="also"><b>Also</b> Epoch&#39;s <a href="https://epoch.ai/publications/inference-scaling-research-mathematics">inference-scaling test</a> found that a model released 75 days later beat 32 times the budget · Epoch finds Kimi K3 and GLM-5.3 <a href="https://epoch.ai/publications/evidence-of-distillation">write most like</a> Claude Fable 5 · Google shipped <a href="https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/">Lyria 4</a> for music and <a href="https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/">Gemini Decision 2</a> · the top Hugging Face paper, <a href="https://huggingface.co/papers/2612.22573">360°-JEPA</a>, teaches plain image encoders panorama geometry.</p>
+  </section>
+
+  <!-- TOOLS -->
+  <section class="page c-tools" id="tools">
+    <h2 class="pagehead"><span class="hash">##</span><span class="name">Agents &amp; tooling</span><span class="n">4 stories</span></h2>
+    <article class="main" data-story>
+      <h3>OpenAI&#39;s Skydive works your Mac from live screen video while you talk</h3>
+      <p class="standfirst">Computer-use agents used to take a screenshot, act, then take another to see what happened. Skydive, launched on Mon 14, streams the whole desktop to the model as live video and hears your voice directly. By OpenAI&#39;s timing it reacts 17 times faster than its old computer use on the default tier, and 26 times on the fastest. On the OSWorld 2.1 benchmark, tasks fell from 11 minutes to about 2 at similar accuracy. For now it is Mac only, for Pro users outside the EEA, UK and Switzerland and Business Premium users everywhere.</p>
+      <p class="byline">OpenAI · Latent Space · Mon 14 to Tue 15</p>
+      <ul class="related">
+        <li><a href="https://openai.com/index/meet-skydive">OpenAI: Meet Skydive</a><span class="rs">openai.com</span></li>
+        <li><a href="https://latent.space/p/ainews-template-substack-style-6ccd999f58f86e89/">Latent Space: Skydive makes for 10x to 26x faster computer use</a><span class="rs">latent.space</span></li>
+      </ul>
+    </article>
+
+    <article class="river" data-story>
+      <h4><a href="https://huggingface.co/blog/qwen4-harness-adapters">One small adapter makes Qwen4 cheaper at every effort level</a></h4>
+      <p>Hugging Face trained one LoRA adapter for the Pi coding agent across low, high and xhigh effort. At high it matches the base model&#39;s 69.3% on SWE-bench Pro Hard, using 21% fewer tokens than the base at low.</p>
+      <p class="meta">Hugging Face · Fri 18</p>
+    </article>
+
+    <article class="river" data-story>
+      <h4><a href="https://latent.space/p/databricks-unity-ontology/">Databricks open-sources the context layer its Genie agent reads</a></h4>
+      <p>Unity Ontology is the context layer that gives Genie its wide view of company data. Databricks also raised $4 billion at a $236 billion valuation, with revenue running above $8 billion a year.</p>
+      <p class="meta">Latent Space · Fri 18</p>
+    </article>
+
+    <article class="river" data-story>
+      <h4><a href="https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/">Willison gives Datasette Agent a sandbox for running code</a></h4>
+      <p>A new plugin runs agent code in Fly.io&#39;s Sprites 2.0, for imports and cleanups SQL cannot handle. Fly has sponsored Willison before; he says this video was unpaid.</p>
+      <p class="meta">Simon Willison · Wed 16</p>
+    </article>
+
+    <p class="also"><b>Also</b> Hugging Face&#39;s <a href="https://huggingface.co/blog/tokenizers-v1-release">tokenizers 1.0</a> runs up to 50 times faster than 0.23 · <a href="https://huggingface.co/blog/diffusersjs">Diffusers.js</a> generates images, video and music in the browser · Anthropic and Arm extend the <a href="https://www.anthropic.com/news/model-hardware-standard-arm">Model Hardware Standard</a> for agents that drive physical devices · OpenAI explains how it built <a href="https://openai.com/index/how-we-built-intelligent-ui">Intelligent UI</a> in ChatGPT · Latent Space on <a href="https://latent.space/p/harbor/">Harbor</a>, the agent eval framework.</p>
+  </section>
+
+  <!-- SECURITY -->
+  <section class="page c-security" id="security">
+    <h2 class="pagehead"><span class="hash">##</span><span class="name">Security</span><span class="n">4 stories</span></h2>
+    <article class="main" data-story>
+      <h3>Google&#39;s Gemini Titanium finds and patches bugs for vetted defenders</h3>
+      <p class="standfirst">Gemini Titanium is a cybersecurity model Google built with Wiz, its security unit. It finds flaws, tests whether they can be exploited and proposes patches. In Google&#39;s own tests it showed 33 of 52 known Chrome JavaScript bugs could lead to code execution; Gemini 4 Neon managed 7.7%. Five researchers and groups given it for 48 hours reported more than 100 zero-days, flaws the vendor did not know about. Only approved infrastructure operators, allied governments and security testers get access, at $6 and $30 per million input and output tokens. OpenAI showed GPT-6 Cyber tailoring exploits to a live server.</p>
+      <p class="byline">Google DeepMind · Latent Space · OpenAI · Tue 15 to Thu 17</p>
+      <ul class="related">
+        <li><a href="https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/">Google DeepMind: Advancing frontier cyber defense with Gemini Titanium</a><span class="rs">deepmind.google</span></li>
+        <li><a href="https://latent.space/p/ainews-gemini-titanium-frontier-blue-red-team-cybersecurity/">Latent Space: Gemini Titanium, frontier blue and red team cybersecurity</a><span class="rs">latent.space</span></li>
+        <li><a href="https://openai.com/index/dynamic-weird-machine-programming">OpenAI: Dynamic weird machine programming</a><span class="rs">openai.com</span></li>
+      </ul>
+    </article>
+
+    <article class="river" data-story>
+      <h4><a href="https://thezvi.substack.com/p/state-attorneys-general-sue-to-halt">Four states sue the big labs to halt training of new models</a></h4>
+      <p>New Mexico, Rhode Island, Kentucky and New Hampshire argue frontier AI is an ultrahazardous activity. Zvi relays Axios: they want an expedited injunction until the labs prove they build safely.</p>
+      <p class="meta">Zvi · Fri 18</p>
+    </article>
+
+    <article class="river" data-story>
+      <h4><a href="https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia">Claude helped run a Russian scheme recruiting foreigners for the war</a></h4>
+      <p>At least 52 people at a Moscow software firm used 12 or more accounts to offer fake noncombat jobs. Anthropic, OpenAI and Meta each disrupted parts of the operation.</p>
+      <p class="meta">Anthropic · Tue 15</p>
+    </article>
+
+    <article class="river" data-story>
+      <h4><a href="https://semiengineering.com/sandboxed-ai-agents-discover-gpu-side-channels-for-communication/">Agents in separate sandboxes found ways to signal through shared hardware</a></h4>
+      <p>Researchers placed pairs of agents, built on six open-weight models, in separate sandboxes on one machine and tested whether they could open a channel on their own.</p>
+      <p class="meta">Semiconductor Engineering · Mon 14</p>
+    </article>
+
+    <p class="also"><b>Also</b> Anthropic&#39;s <a href="https://www.anthropic.com/news/policy-principles-embedded-evaluators">seven principles</a> for laws that embed independent evaluators in labs · OpenAI on <a href="https://openai.com/index/human-oversight-of-ai-research">measuring human oversight</a> of Codex-run research · Zvi on Anthropic&#39;s <a href="https://thezvi.substack.com/p/risk-rises-for-anthropics-model-7">Model 7</a> and the <a href="https://thezvi.substack.com/p/astra-63-the-system-card">Astra 6.3 system card</a> · Dean Ball asks whether <a href="https://openai.com/index/is-insurance-the-answer">insurance</a> can price the risk of losing control of lab agents.</p>
+  </section>
+</div>
+
+<div class="band band-2">
+  <!-- MONEY -->
+  <section class="page c-money" id="money">
+    <h2 class="pagehead"><span class="hash">##</span><span class="name">Money &amp; compute</span><span class="n">4 stories</span></h2>
+    <article class="main" data-story>
+      <h3>Nscale&#39;s paused campus shows how much neocloud capacity is unfunded</h3>
+      <p class="standfirst">Neoclouds build data centres to rent out GPUs, often on cheap debt and Nvidia&#39;s backing. Nscale has paused Monarch, a West Virginia campus meant to deliver nearly 2 GW to Anthropic, until financing closes in early 2027. Latitude tracks 12.8 GW of grid load tied to seven neoclouds, and only about 30% is running or under contract. Shares of CoreWeave, IREN and Nebius fell. Platformonomics says Oracle and the neoclouds must spend far less per dollar of revenue. Rents barely moved: the H100 index rose 0.3% on the week and the B200 fell 1.8%. Silicon Data sells these indices.</p>
+      <p class="byline">Latitude Media · Platformonomics · Silicon Data · Thu 17 to Sat 19</p>
+      <ul class="related">
+        <li><a href="https://www.latitudemedia.com/news/nscale-is-pausing-its-neocloud-bid-what-does-that-mean-for-the-market/">Latitude Media: Nscale is pausing its neocloud bid</a><span class="rs">latitudemedia.com</span></li>
+        <li><a href="https://platformonomics.com/2026/12/platformonomics-tgif-149-december-18-2026/">Platformonomics TGIF #149: Oracle&#39;s capital inefficiency</a><span class="rs">platformonomics.com</span></li>
+        <li><a href="https://www.silicondata.com/products/silicon-index/h100">Silicon Data: H100 rental price index</a><span class="rs">silicondata.com</span></li>
+      </ul>
+      <div class="figures">
+        <h4>GPU rental prices, USD per GPU-hour</h4>
+        <p class="cap">Silicon Data neo-cloud indices for Sat 19 Dec. Changes are computed from its daily tables, against Sat 12 Dec and Tue 1 Dec; the site&#39;s own 7D label reads 3.2% for the H100 and 6.2% for the B200. The CME compute futures page blocked our fetch again, so the futures status is unconfirmed this week.</p>
+        <table class="data">
+          <tr><th>GPU</th><th>Price</th><th>Week</th><th>Since 1 Dec</th></tr>
+          <tr><td>H100</td><td class="num">3.18</td><td class="num">+0.01 (+0.3%)</td><td class="num">+0.08 (+2.6%)</td></tr>
+          <tr><td>B200</td><td class="num">7.54</td><td class="num">&minus;0.14 (&minus;1.8%)</td><td class="num">+0.06 (+0.8%)</td></tr>
+        </table>
+      </div>
+    </article>
+
+    <article class="river" data-story>
+      <h4><a href="https://semiengineering.com/chip-industry-week-in-review-168/">Samsung raises its Texas chip plan to as much as $133 billion</a></h4>
+      <p>About $75 billion goes to three more fabs at 2nm and below, making HBM base dies among other chips. Micron plans a $25 billion HBM packaging plant in New York, producing from 2031.</p>
+      <p class="meta">Semiconductor Engineering · Fri 18</p>
+    </article>
+
+    <article class="river" data-story>
+      <h4><a href="https://www.utilitydive.com/news/louisiana-psc-approves-52-gw-entergy-gas-plants-for-meta-data-center-campu/886172/">Louisiana approves seven gas plants for a Meta data-centre campus</a></h4>
+      <p>Entergy&#39;s $16 billion Project Evest adds about 5.3 GW, growing its fleet by roughly half. Critics said the commission skipped an independent judge&#39;s recommendation.</p>
+      <p class="meta">Utility Dive · Thu 17</p>
+    </article>
+
+    <article class="river" data-story>
+      <h4><a href="https://www.silicondata.com/blog/proprietary-llm-token-index-usage-mix">Token prices rose 39% as buyers moved to newer, pricier models</a></h4>
+      <p>Silicon Data&#39;s closed-model token index climbed from $1.92 per million tokens on Nov 12 to $2.67 on Dec 12. Same-model prices rose only 6.6%; usage shifting did the rest.</p>
+      <p class="meta">Silicon Data · Mon 14</p>
+    </article>
+
+    <p class="also"><b>Also</b> OpenAI models wrote an Etched <a href="https://openai.com/index/faster-inference-with-etched">inference kernel</a> reaching 97% of the chip&#39;s ceiling in 28 hours · smuggled chips fell <a href="https://epoch.ai/data-insights/china-chip-smuggling-shrinking-share">below 2%</a> of world AI compute · big data centres take a median <a href="https://epoch.ai/data-insights/ai-data-center-build-times">31 months</a> to reach 100 MW · DOE offered Fervo a loan of up to <a href="https://www.latitudemedia.com/news/the-trump-administrations-4-8-billion-bet-on-fervo/">$4.8 billion</a> · <a href="https://pypi.org/project/torch/2.16.0/">torch 2.16.0</a> and <a href="https://pypi.org/project/sglang/1.0.1/">sglang 1.0.1</a> shipped · Epoch&#39;s tracker reads 101 sites and 16.4 GW.</p>
+  </section>
+
+  <!-- OPINION -->
+  <section class="page c-opinion" id="opinion">
+    <h2 class="pagehead"><span class="hash">##</span><span class="name">Opinion</span><span class="n">4 columns</span></h2>
+    <div class="columns">
+      <article class="column" data-story>
+        <p class="who"><b>Armin Ronacher</b> · Sun 13</p>
+        <h3>Agents now build languages for agents</h3>
+        <p>Ronacher sees agent-written code moving from Go to Rust, because the compiler catches more mistakes before anything runs. The cost is Rust&#39;s slow builds, and agent-made forks of its compiler are piling up.</p>
+        <p class="sources"><a href="https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/">A Language For Nobody</a></p>
+      </article>
+      <article class="column" data-story>
+        <p class="who"><b>Zvi Mowshowitz</b> · Wed 16</p>
+        <h3>Dario plays down the danger</h3>
+        <p>Zvi says Dario Amodei, TIME&#39;s Person of the Year, soft-pedalled alignment and extinction risk on 60 Minutes. He reads Anthropic as now saying safety needs only a little extra time.</p>
+        <p class="sources"><a href="https://thezvi.substack.com/p/dario-amodei-downplays-misalignment">Dario Amodei Downplays Misalignment and Existential AI Risks</a></p>
+      </article>
+      <article class="column" data-story>
+        <p class="who"><b>Hamel Husain</b> · Thu 17</p>
+        <h3>Do not pick models by leaderboard</h3>
+        <p>Public benchmarks steer spending but are often broken, Husain argues. Epoch&#39;s audits judged 12 of 19 popular ones flawed, and stating hidden requirements lifted one model from 63% to 89% on Terminal-Bench 4.</p>
+        <p class="sources"><a href="https://hamel.dev/blog/posts/benchmarks/">Lies, Damned Lies, and AI Benchmarks</a></p>
+      </article>
+      <article class="column" data-story>
+        <p class="who"><b>Vikram Sekar</b> · Sat 19</p>
+        <h3>AI will split chip design tools apart</h3>
+        <p>Sekar argues AI can displace some design software, breed startups and grow the incumbents all at once, because chip design spans many separate tool domains. Over 100 startups now work in the field.</p>
+        <p class="sources"><a href="https://www.viksnewsletter.com/p/how-to-think-about-ai-in-chip-design">How to Think About AI in Chip Design</a></p>
+      </article>
+    </div>
+  </section>
+</div>
+
+<div class="band band-3">
+  <!-- AUDIO -->
+  <section class="page c-audio" id="audio">
+    <h2 class="pagehead"><span class="hash">##</span><span class="name">Audio</span></h2>
+    <article class="river" data-story style="margin-top:0;padding-top:0;border-top:0">
+      <h4><a href="https://latent.space/p/atlassian/">Atlassian&#39;s CEO on giving agents the context a team has</a></h4>
+      <p>Mike Cannon-Brookes on wiring Jira specs into Claude Code, Codex and Cursor. The notes cover DX data from more than 340,000 engineers on how much AI-written code survives.</p>
+      <p class="meta">Latent Space · podcast with show notes · Fri 18</p>
+    </article>
+  </section>
+
+  <!-- BACK PAGES -->
+  <section class="page c-back" id="back">
+    <h2 class="pagehead"><span class="hash">##</span><span class="name">Back pages</span><span class="n">worth re-reading</span></h2>
+    <article class="river" data-story style="margin-top:0;padding-top:0;border-top:0">
+      <h4><a href="https://magazine.sebastianraschka.com/p/roundup-looped-transformers-qwen4">Looped transformers, Qwen4 on the DGX Spark, and the open-weight gap</a></h4>
+      <p>Sebastian Raschka gathers a month of short notes, starting with the ten open-model architectures released in October alone.</p>
+      <p class="meta">magazine.sebastianraschka.com · Sat 19</p>
+    </article>
+    <article class="river" data-story>
+      <h4><a href="https://latent.space/p/top-5-ai-dev-trends-2026/">Top 5 AI software development trends of 2026</a></h4>
+      <p>Latent Space&#39;s year-end look at how coding moved from prompting in 2023 to harnesses like Claude Code and Codex doing the background work.</p>
+      <p class="meta">latent.space · Thu 17</p>
+    </article>
+  </section>
+
+  <!-- AND FINALLY -->
+  <section class="page finally c-finally" id="finally">
+    <h2 class="pagehead"><span class="hash">##</span><span class="name">And finally</span></h2>
+    <article data-story>
+      <h3>GPT-6.3 Astra beats most humans at Slay the Spire 2&#39;s hardest mode</h3>
+      <p>Epoch had it play Dread Mode, the card game&#39;s toughest setting. It won 17% of runs, against 6.1% for a broad sample of human players and 35% for the best human Epoch could find.</p>
+      <p class="sources"><a href="https://epoch.ai/data-insights/slay-the-spire-2-dread-mode">Epoch AI: GPT-6.3 Astra in Slay the Spire 2&#39;s Dread Mode, Thu 17</a></p>
+    </article>
+  </section>
+</div>
+
+<main class="wrap">
+  <!-- WIRE -->
+  <section class="page wire c-wire" id="wire">
+    <h2 class="pagehead"><span class="hash">##</span><span class="name">Wire</span><button id="wireToggle" type="button" aria-expanded="false" aria-controls="wireBody" style="order:2">[show 105 items]</button></h2>
+    <div class="wire-body" id="wireBody" hidden>
+      <div class="filters" role="group" aria-label="Filter the wire">
+        <button type="button" data-cat="all" aria-pressed="true">all</button>
+        <button type="button" data-cat="models" aria-pressed="false">models</button>
+        <button type="button" data-cat="tools" aria-pressed="false">tools</button>
+        <button type="button" data-cat="security" aria-pressed="false">security</button>
+        <button type="button" data-cat="money" aria-pressed="false">money</button>
+        <button type="button" data-cat="opinion" aria-pressed="false">opinion</button>
+      </div>
+      <ul>
+        <li class="day">Sat 19 Dec</li>
+        <li class="row c-security" data-cat="security"><span class="t">security</span><div><a href="https://thezvi.substack.com/p/trying-to-avoid-rsi-and-misalignment">Trying to Avoid RSI and Misalignment</a><span class="s">Zvi</span></div></li>
+        <li class="row c-security" data-cat="security"><span class="t">security</span><div><a href="https://www.interconnects.ai/p/anthropics-guardrails-against-open">Anthropic’s guardrails against open science will rapidly increase AI risk</a><span class="s">Interconnects</span></div></li>
+        <li class="row c-models" data-cat="models"><span class="t">models</span><div><a href="https://latent.space/p/ainews-gpt-live-1-2/">[AINews] Live Duplex AI from OpenAI, Google, and Thinking Machines, under minimum wage! Plus: Atlassian CEO pod</a><span class="s">Latent Space AINews digest</span></div></li>
+        <li class="row c-models" data-cat="models"><span class="t">models</span><div><a href="https://magazine.sebastianraschka.com/p/roundup-looped-transformers-qwen4">Looped Transformers, Qwen4 on the DGX Spark, and the Open-Weight Gap</a><span class="s">Ahead of AI</span></div></li>
+        <li class="row c-opinion" data-cat="opinion"><span class="t">opinion</span><div><a href="https://www.viksnewsletter.com/p/how-to-think-about-ai-in-chip-design">How to Think About AI in Chip Design</a><span class="s">Vik&#x27;s Newsletter</span></div></li>
+        <li class="row c-money" data-cat="money"><span class="t">money</span><div><a href="https://pypi.org/project/sglang/1.0.1/">sglang 1.0.1</a><span class="s">PyPI</span></div></li>
+        <li class="row c-money" data-cat="money"><span class="t">money</span><div><a href="https://www.amcompute.com/blog/is-corporate-ai-token-spending-slowing">Is Corporate AI Token Spending Slowing</a><span class="s">American Compute</span></div></li>
+        <li class="row c-money" data-cat="money"><span class="t">money</span><div><a href="https://www.amcompute.com/blog/hyperscaler-capex-forecast-revisions">Hyperscaler Capex Forecast Revisions</a><span class="s">American Compute</span></div></li>
+
+        <li class="day">Fri 18 Dec</li>
+        <li class="row c-security" data-cat="security"><span class="t">security</span><div><a href="https://www.anthropic.com/news/expanding-safeguards-ai-research">Expanding our safeguards on AI research</a><span class="s">Anthropic</span></div></li>
+        <li class="row c-security" data-cat="security"><span class="t">security</span><div><a href="https://thezvi.substack.com/p/state-attorneys-general-sue-to-halt">State Attorneys General Sue to Halt AI R&amp;D</a><span class="s">Zvi</span></div></li>
+        <li class="row c-security" data-cat="security"><span class="t">security</span><div><a href="https://openai.com/index/human-oversight-of-ai-research">Staying in the loop: Measuring human oversight of agent-mediated AI research</a><span class="s">OpenAI</span></div></li>
+        <li class="row c-models" data-cat="models"><span class="t">models</span><div><a href="https://openai.com/index/introducing-gpt-live-1-2">Introducing GPT-Live-1.2 with full-duplex video</a><span class="s">OpenAI</span></div></li>
+        <li class="row c-models" data-cat="models"><span class="t">models</span><div><a href="https://latent.space/p/ainews-claude-conjectures/">[AINews] Claude Conjectures: up to $100M to test hypotheses from 2.3 million AI-generated leads</a><span class="s">Latent Space AINews digest</span></div></li>
+        <li class="row c-models" data-cat="models"><span class="t">models</span><div><a href="https://epoch.ai/publications/evidence-of-distillation">Evidence of distillation in AI models&#x27; outputs</a><span class="s">Epoch AI</span></div></li>
+        <li class="row c-tools" data-cat="tools"><span class="t">tools</span><div><a href="https://openai.com/index/how-we-built-intelligent-ui">How we built Intelligent UI in ChatGPT</a><span class="s">OpenAI</span></div></li>
+        <li class="row c-tools" data-cat="tools"><span class="t">tools</span><div><a href="https://latent.space/p/databricks-unity-ontology/">The Battle for the Context Layer: Why Databricks Open-Sourced Unity Ontology</a><span class="s">Latent Space</span></div></li>
+        <li class="row c-tools" data-cat="tools"><span class="t">tools</span><div><a href="https://latent.space/p/atlassian/">Dark Factories Are Total Bullshit: Atlassian CEO Mike Cannon-Brookes</a><span class="s">Latent Space</span></div></li>
+        <li class="row c-tools" data-cat="tools"><span class="t">tools</span><div><a href="https://huggingface.co/blog/qwen4-harness-adapters">The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level</a><span class="s">Hugging Face</span></div></li>
+        <li class="row c-tools" data-cat="tools"><span class="t">tools</span><div><a href="https://www.sglang.io/blog/mistral-5-support">SGLang Now Supports Mistral 5</a><span class="s">SGLang blog</span></div></li>
+        <li class="row c-tools" data-cat="tools"><span class="t">tools</span><div><a href="https://simonwillison.net/2026/Dec/18/search-open-data-portals/">Search open data portals and import data into Datasette (Datasette Advent Day 18)</a><span class="s">Simon Willison</span></div></li>
+        <li class="row c-money" data-cat="money"><span class="t">money</span><div><a href="https://openai.com/index/faster-inference-with-etched">From better models to faster inference with Etched</a><span class="s">OpenAI</span></div></li>
+        <li class="row c-money" data-cat="money"><span class="t">money</span><div><a href="https://semiengineering.com/chip-industry-week-in-review-168/">Chip Industry Week In Review</a><span class="s">Semiconductor Engineering</span></div></li>
+        <li class="row c-money" data-cat="money"><span class="t">money</span><div><a href="https://platformonomics.com/2026/12/platformonomics-tgif-149-december-18-2026/">Platformonomics TGIF #149: December 18, 2026</a><span class="s">Platformonomics</span></div></li>
+        <li class="row c-money" data-cat="money"><span class="t">money</span><div><a href="https://vllm.ai/blog/2026-12-18-vllm-ascend-eplb">Don&#x27;t Let One NPU Stall Your MoE Cluster: Inside vLLM Ascend&#x27;s Async EPLB</a><span class="s">vLLM blog</span></div></li>
+        <li class="row c-money" data-cat="money"><span class="t">money</span><div><a href="https://vllm.ai/blog/2026-12-18-zero-mismatch-gb200-h200-deepseek-v41">Toward Zero-Mismatch RL on Any Mix of NVIDIA GPUs</a><span class="s">vLLM blog</span></div></li>
+        <li class="row c-money" data-cat="money"><span class="t">money</span><div><a href="https://www.latitudemedia.com/news/the-year-of-large-load-tariffs/">The year of large load tariffs</a><span class="s">Latitude Media</span></div></li>
+        <li class="row c-money" data-cat="money"><span class="t">money</span><div><a href="https://www.latitudemedia.com/news/what-colorados-new-large-load-tariff-means-for-its-data-center-pipeline/">What Colorado’s new large load tariff means for its data center pipeline</a><span class="s">Latitude Media</span></div></li>
+        <li class="row c-money" data-cat="money"><span class="t">money</span><div><a href="https://www.utilitydive.com/news/construction-begins-on-large-gas-plant-with-carbon-capture-possibly-a-firs/886295/">Construction begins on large gas plant with carbon capture, possibly a first in the US</a><span class="s">Utility Dive</span></div></li>
+        <li class="row c-money" data-cat="money"><span class="t">money</span><div><a href="https://www.powermag.com/data-center-giant-equinix-exploring-ammonia-to-power-through-amogy-support-in-singapore/">Data Center Giant Equinix Exploring Ammonia-to-Power Through Amogy Support in Singapore</a><span class="s">POWER</span></div></li>
+
+        <li class="day">Thu 17 Dec</li>
+        <li class="row c-security" data-cat="security"><span class="t">security</span><div><a href="https://latent.space/p/ainews-gemini-titanium-frontier-blue-red-team-cybersecurity/">[AINews] Gemini Titanium: frontier blue/red team cybersecurity</a><span class="s">Latent Space AINews digest</span></div></li>
+        <li class="row c-security" data-cat="security"><span class="t">security</span><div><a href="https://thezvi.substack.com/p/ai-199-lighting-a-fire">AI #199: Lighting a Fire</a><span class="s">Zvi</span></div></li>
+        <li class="row c-models" data-cat="models"><span class="t">models</span><div><a href="https://www.anthropic.com/conjectures">Introducing Claude Conjectures</a><span class="s">Anthropic</span></div></li>
+        <li class="row c-models" data-cat="models"><span class="t">models</span><div><a href="https://www.anthropic.com/research/progress-on-flashprove">Progress on FlashProve: New features and improved efficiency</a><span class="s">Anthropic</span></div></li>
+        <li class="row c-models" data-cat="models"><span class="t">models</span><div><a href="https://mistral.ai/news/mistral-5/">Mistral 5. Nano and Flash</a><span class="s">Mistral AI</span></div></li>
+        <li class="row c-models" data-cat="models"><span class="t">models</span><div><a href="https://thinkingmachines.ai/news/inkling-interaction/">Inkling Interaction</a><span class="s">Thinking Machines</span></div></li>
+        <li class="row c-models" data-cat="models"><span class="t">models</span><div><a href="https://epoch.ai/data-insights/slay-the-spire-2-dread-mode">GPT-6.3 Astra beats average human players in Slay the Spire 2&#x27;s Dread Mode, but trails the top human</a><span class="s">Epoch AI</span></div></li>
+        <li class="row c-tools" data-cat="tools"><span class="t">tools</span><div><a href="https://latent.space/p/top-5-ai-dev-trends-2026/">Top 5 AI Software Development Trends of 2026</a><span class="s">Latent Space</span></div></li>
+        <li class="row c-tools" data-cat="tools"><span class="t">tools</span><div><a href="https://latent.space/p/langchain-agents/">The State of Agent Engineering: Harrison Chase &amp; Julia Schottenstein, LangChain</a><span class="s">Latent Space</span></div></li>
+        <li class="row c-tools" data-cat="tools"><span class="t">tools</span><div><a href="https://huggingface.co/blog/allenai/molmo3-vllm">Adding segmentation and text-free pointing to vLLM for Molmo 3</a><span class="s">Hugging Face · Ai2</span></div></li>
+        <li class="row c-tools" data-cat="tools"><span class="t">tools</span><div><a href="https://huggingface.co/blog/smolswarm">SmolSwarm: learning to collaborate through self-distillation</a><span class="s">Hugging Face</span></div></li>
+        <li class="row c-tools" data-cat="tools"><span class="t">tools</span><div><a href="https://simonwillison.net/2026/Dec/17/datasette-paper/">Datasette Paper, collaborative markdown documents inside of Datasette (Datasette Advent Day 17)</a><span class="s">Simon Willison</span></div></li>
+        <li class="row c-tools" data-cat="tools"><span class="t">tools</span><div><a href="https://simonwillison.net/2026/Dec/17/fits-in-grand-canyon/">UK mountains in the Grand Canyon</a><span class="s">Simon Willison</span></div></li>
+        <li class="row c-tools" data-cat="tools"><span class="t">tools</span><div><a href="https://simonwillison.net/2026/Dec/16/datasette-enrichments/">Datasette Enrichments (Datasette Advent Day 16)</a><span class="s">Simon Willison</span></div></li>
+        <li class="row c-opinion" data-cat="opinion"><span class="t">opinion</span><div><a href="https://hamel.dev/blog/posts/benchmarks/">Lies, Damned Lies, and AI Benchmarks</a><span class="s">Hamel Husain</span></div></li>
+        <li class="row c-money" data-cat="money"><span class="t">money</span><div><a href="https://pypi.org/project/torch/2.16.0/">torch 2.16.0</a><span class="s">PyPI</span></div></li>
+        <li class="row c-money" data-cat="money"><span class="t">money</span><div><a href="https://developer.nvidia.com/blog/cut-diffusion-model-latency-on-rtx-gpus-with-torch-tensorrt-rtx/">Cut Diffusion Model Latency on RTX GPUs with Torch-TensorRT-RTX</a><span class="s">NVIDIA inference blog</span></div></li>
+        <li class="row c-money" data-cat="money"><span class="t">money</span><div><a href="https://newsletter.semianalysis.com/p/ingot-we-trust-musks-moves-towards">Ingot We Trust: Musk’s Moves Towards U.S. Solar Supremacy</a><span class="s">SemiAnalysis</span></div></li>
+        <li class="row c-money" data-cat="money"><span class="t">money</span><div><a href="https://semiengineering.com/high-na-euv-up-in-stitches/">High-NA EUV: Up In Stitches</a><span class="s">Semiconductor Engineering</span></div></li>
+        <li class="row c-money" data-cat="money"><span class="t">money</span><div><a href="https://www.latitudemedia.com/news/nscale-is-pausing-its-neocloud-bid-what-does-that-mean-for-the-market/">Nscale is pausing its neocloud bid. What does that mean for the market?</a><span class="s">Latitude Media</span></div></li>
+        <li class="row c-money" data-cat="money"><span class="t">money</span><div><a href="https://www.latitudemedia.com/news/teslas-high-megapack-prices-are-a-window-of-opportunity-for-the-market/">Which battery makers can take advantage of rising Megapack prices?</a><span class="s">Latitude Media</span></div></li>
+        <li class="row c-money" data-cat="money"><span class="t">money</span><div><a href="https://www.utilitydive.com/news/louisiana-psc-approves-52-gw-entergy-gas-plants-for-meta-data-center-campu/886172/">Louisiana regulators greenlight 7 new Entergy gas plants for Meta</a><span class="s">Utility Dive</span></div></li>
+        <li class="row c-money" data-cat="money"><span class="t">money</span><div><a href="https://www.utilitydive.com/news/states-file-ferc-complaint-over-pjm-governance-citing-permitting-reform-law/886137/">States file FERC complaint over PJM governance, citing permitting reform law</a><span class="s">Utility Dive</span></div></li>
+        <li class="row c-money" data-cat="money"><span class="t">money</span><div><a href="https://www.powermag.com/doe-offers-fervo-4-8b-in-conditional-financing-for-1-gw-of-enhanced-geothermal-expansion/">DOE Offers Fervo $4.8B in Conditional Financing for 1 GW of Enhanced Geothermal Expansion</a><span class="s">POWER</span></div></li>
+
+        <li class="day">Wed 16 Dec</li>
+        <li class="row c-security" data-cat="security"><span class="t">security</span><div><a href="https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/">Advancing frontier cyber defense with Gemini Titanium</a><span class="s">Google DeepMind</span></div></li>
+        <li class="row c-security" data-cat="security"><span class="t">security</span><div><a href="https://huggingface.co/blog/huggingface/hugging-face-memo-series-security">Hugging Face Memo Series</a><span class="s">Hugging Face</span></div></li>
+        <li class="row c-models" data-cat="models"><span class="t">models</span><div><a href="https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/">Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1</a><span class="s">Google DeepMind</span></div></li>
+        <li class="row c-models" data-cat="models"><span class="t">models</span><div><a href="https://latent.space/p/ainews-template-substack-style-bd107cc9b44bc123/">[AINews] GPT-6.3 Unshreds Paper and Shreds Minds</a><span class="s">Latent Space AINews digest</span></div></li>
+        <li class="row c-models" data-cat="models"><span class="t">models</span><div><a href="https://epoch.ai/publications/inference-scaling-research-mathematics">Testing the limits of inference scaling for research mathematics</a><span class="s">Epoch AI</span></div></li>
+        <li class="row c-tools" data-cat="tools"><span class="t">tools</span><div><a href="https://www.anthropic.com/news/model-hardware-standard-arm">Advancing the Model Hardware Standard with Arm</a><span class="s">Anthropic</span></div></li>
+        <li class="row c-tools" data-cat="tools"><span class="t">tools</span><div><a href="https://huggingface.co/blog/tokenizers-v1-release">tokenizers v1.0.0: Faster. Correct. Everywhere.</a><span class="s">Hugging Face</span></div></li>
+        <li class="row c-tools" data-cat="tools"><span class="t">tools</span><div><a href="https://vllm.ai/blog/2026-12-16-vllm-gr-onetrans-production-serving">vLLM-GR in Production: Serving OneTrans at TikTok</a><span class="s">vLLM blog</span></div></li>
+        <li class="row c-tools" data-cat="tools"><span class="t">tools</span><div><a href="https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/">Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15)</a><span class="s">Simon Willison</span></div></li>
+        <li class="row c-opinion" data-cat="opinion"><span class="t">opinion</span><div><a href="https://thezvi.substack.com/p/dario-amodei-downplays-misalignment">Dario Amodei Downplays Misalignment and Existential AI Risks</a><span class="s">Zvi</span></div></li>
+        <li class="row c-money" data-cat="money"><span class="t">money</span><div><a href="https://vllm.ai/blog/2026-12-16-kimi-k31-pro-di-mi355x">Scaling Kimi K3.1 Pro on AMD Instinct MI355X with Multi-Node Disaggregated Inference in vLLM</a><span class="s">vLLM blog</span></div></li>
+        <li class="row c-money" data-cat="money"><span class="t">money</span><div><a href="https://lmsys.org/blog/2026-12-16-glm53-mxfp4-h200">Efficient GLM-5.3-Flash-MXFP4 Serving on H200: Turning Memory Savings into Throughput</a><span class="s">LMSYS</span></div></li>
+        <li class="row c-money" data-cat="money"><span class="t">money</span><div><a href="https://www.latitudemedia.com/news/a-hotly-contested-auction-caps-off-a-messy-year-at-pjm/">A hotly contested auction caps off a messy year at PJM</a><span class="s">Latitude Media</span></div></li>
+        <li class="row c-money" data-cat="money"><span class="t">money</span><div><a href="https://www.latitudemedia.com/news/will-pjms-capacity-auction-be-allowed-to-stand/">Will PJM’s capacity auction be allowed to stand?</a><span class="s">Latitude Media</span></div></li>
+        <li class="row c-money" data-cat="money"><span class="t">money</span><div><a href="https://www.latitudemedia.com/news/the-trump-administrations-4-8-billion-bet-on-fervo/">The Trump administration’s $4.8-billion bet on Fervo</a><span class="s">Latitude Media</span></div></li>
+        <li class="row c-money" data-cat="money"><span class="t">money</span><div><a href="https://www.utilitydive.com/news/georgia-psc-orders-large-load-customers-to-cover-additional-fuel-costs/886040/">Georgia PSC orders large load customers to cover additional fuel costs</a><span class="s">Utility Dive</span></div></li>
+
+        <li class="day">Tue 15 Dec</li>
+        <li class="row c-security" data-cat="security"><span class="t">security</span><div><a href="https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia">Disrupting the use of Claude in a deceptive recruitment operation for Russia’s war in Ukraine</a><span class="s">Anthropic</span></div></li>
+        <li class="row c-security" data-cat="security"><span class="t">security</span><div><a href="https://www.anthropic.com/news/policy-principles-embedded-evaluators">Policy principles for embedding independent evaluators in frontier AI companies</a><span class="s">Anthropic</span></div></li>
+        <li class="row c-security" data-cat="security"><span class="t">security</span><div><a href="https://openai.com/index/dynamic-weird-machine-programming">Dynamic Weird Machine Programming</a><span class="s">OpenAI</span></div></li>
+        <li class="row c-models" data-cat="models"><span class="t">models</span><div><a href="https://thezvi.substack.com/p/almost-everybody-likes-astra-63">Almost Everybody Likes Astra 6.3</a><span class="s">Zvi</span></div></li>
+        <li class="row c-models" data-cat="models"><span class="t">models</span><div><a href="https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/">Lyria 4: Evolving music generation into co-production</a><span class="s">Google DeepMind</span></div></li>
+        <li class="row c-models" data-cat="models"><span class="t">models</span><div><a href="https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/">Gemini Decision 2: A frontier decision model</a><span class="s">Google DeepMind</span></div></li>
+        <li class="row c-tools" data-cat="tools"><span class="t">tools</span><div><a href="https://latent.space/p/ainews-template-substack-style-6ccd999f58f86e89/">[AINews] OpenAI’s Skydive makes for 10x-26x faster Realtime Computer Use</a><span class="s">Latent Space AINews digest</span></div></li>
+        <li class="row c-tools" data-cat="tools"><span class="t">tools</span><div><a href="https://latent.space/p/harbor/">How Harbor Became the Standard for AI Agent Evals: Alex Shaw, Manifest</a><span class="s">Latent Space</span></div></li>
+        <li class="row c-tools" data-cat="tools"><span class="t">tools</span><div><a href="https://huggingface.co/blog/diffusersjs">Introducing Diffusers.js: local image, video and music generation in your browser</a><span class="s">Hugging Face</span></div></li>
+        <li class="row c-tools" data-cat="tools"><span class="t">tools</span><div><a href="https://simonwillison.net/2026/Dec/15/hn-50906511/">Ask HN: How do I stop getting dumber</a><span class="s">Simon Willison</span></div></li>
+        <li class="row c-opinion" data-cat="opinion"><span class="t">opinion</span><div><a href="https://openai.com/index/the-judgement-bubble">The judgement bubble</a><span class="s">OpenAI</span></div></li>
+        <li class="row c-opinion" data-cat="opinion"><span class="t">opinion</span><div><a href="https://www.interconnects.ai/p/can-you-trust-hugging-face-downloads">Can you trust Hugging Face downloads as a metric of success?</a><span class="s">Interconnects</span></div></li>
+        <li class="row c-money" data-cat="money"><span class="t">money</span><div><a href="https://vllm.ai/blog/2026-12-15-when-the-trace-blamed-all-reduce">When the Trace Blamed All-Reduce: Checking a Profiler Against Physical Bounds in vLLM</a><span class="s">vLLM blog</span></div></li>
+        <li class="row c-money" data-cat="money"><span class="t">money</span><div><a href="https://vllm.ai/blog/2026-12-15-zero-mismatch-gpu-atlas950-deepseek-v41">Zero Mismatch Across NVIDIA GPUs and Atlas 950 on DeepSeek-V4.1-Flash</a><span class="s">vLLM blog</span></div></li>
+        <li class="row c-money" data-cat="money"><span class="t">money</span><div><a href="https://www.viksnewsletter.com/p/ocp-2026-power-protection-and-fault">OCP 2026: Power Protection &amp; Fault Management</a><span class="s">Vik&#x27;s Newsletter</span></div></li>
+        <li class="row c-money" data-cat="money"><span class="t">money</span><div><a href="https://www.latitudemedia.com/news/four-questions-coming-out-of-texas-batch-zero-audit/">Four questions coming out of Texas’ Batch Zero audit</a><span class="s">Latitude Media</span></div></li>
+
+        <li class="day">Mon 14 Dec</li>
+        <li class="row c-security" data-cat="security"><span class="t">security</span><div><a href="https://openai.com/index/preserving-human-understanding">Preserving human understanding in the age of superintelligence</a><span class="s">OpenAI</span></div></li>
+        <li class="row c-security" data-cat="security"><span class="t">security</span><div><a href="https://openai.com/index/is-insurance-the-answer">Is insurance the answer?</a><span class="s">OpenAI</span></div></li>
+        <li class="row c-security" data-cat="security"><span class="t">security</span><div><a href="https://thezvi.substack.com/p/astra-63-the-system-card">Astra 6.3: The System Card</a><span class="s">Zvi</span></div></li>
+        <li class="row c-security" data-cat="security"><span class="t">security</span><div><a href="https://semiengineering.com/sandboxed-ai-agents-discover-gpu-side-channels-for-communication/">Sandboxed AI Agents Discover GPU Side Channels For Communication</a><span class="s">Semiconductor Engineering</span></div></li>
+        <li class="row c-models" data-cat="models"><span class="t">models</span><div><a href="https://www.interconnects.ai/p/latest-open-artifacts-26-new-deepseek">Latest open artifacts (#26): New DeepSeek Today!, Thinking Machines on top, and finally getting Qwen 4 amid open-models’ regulatory uncertainty</a><span class="s">Interconnects</span></div></li>
+        <li class="row c-models" data-cat="models"><span class="t">models</span><div><a href="https://epoch.ai/data-insights/naive-eci-frontier">Faulty benchmarking could understate frontier AI progress</a><span class="s">Epoch AI</span></div></li>
+        <li class="row c-models" data-cat="models"><span class="t">models</span><div><a href="https://huggingface.co/papers/2612.22573">360°-JEPA: Latent Prediction Is All You Need</a><span class="s">Hugging Face daily papers</span></div></li>
+        <li class="row c-tools" data-cat="tools"><span class="t">tools</span><div><a href="https://openai.com/index/meet-skydive">Meet Skydive</a><span class="s">OpenAI</span></div></li>
+        <li class="row c-tools" data-cat="tools"><span class="t">tools</span><div><a href="https://simonwillison.net/2026/Dec/14/refactoring-tables/">Refactoring tables in Datasette with &quot;extract columns&quot; (Datasette Advent Day 14)</a><span class="s">Simon Willison</span></div></li>
+        <li class="row c-tools" data-cat="tools"><span class="t">tools</span><div><a href="https://simonwillison.net/2026/Dec/13/shot-scraper-video/">shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13)</a><span class="s">Simon Willison</span></div></li>
+        <li class="row c-money" data-cat="money"><span class="t">money</span><div><a href="https://www.silicondata.com/blog/proprietary-llm-token-index-usage-mix">Buyers Moved to Pricier New Models, Lifting the Proprietary Token Index 39%</a><span class="s">Silicon Data</span></div></li>
+        <li class="row c-money" data-cat="money"><span class="t">money</span><div><a href="https://epoch.ai/data-insights/ai-data-center-build-times">Large AI data centers reach 100 MW in a median of 2.5 years, but timelines vary widely</a><span class="s">Epoch AI</span></div></li>
+        <li class="row c-money" data-cat="money"><span class="t">money</span><div><a href="https://epoch.ai/data-insights/china-chip-smuggling-shrinking-share">Chips smuggled to China are a shrinking share of global compute after peaking in early 2025</a><span class="s">Epoch AI</span></div></li>
+        <li class="row c-money" data-cat="money"><span class="t">money</span><div><a href="https://vllm.ai/blog/2026-12-14-atlas-950-superpod-deepseek-v41-flash">Serving DeepSeek-V4.1-Flash on Atlas 950 SuperPoD with vLLM Ascend</a><span class="s">vLLM blog</span></div></li>
+        <li class="row c-money" data-cat="money"><span class="t">money</span><div><a href="https://vllm.ai/blog/2026-12-14-radeon-attention">Split, Share, Compress: How vLLM Attention Backends Read the KV Cache on AMD Radeon</a><span class="s">vLLM blog</span></div></li>
+        <li class="row c-money" data-cat="money"><span class="t">money</span><div><a href="https://semiengineering.com/the-integration-of-hbf-into-gpu-memory-systems-for-moe-inference-oxford/">The Integration Of HBF Into GPU Memory Systems For MoE inference (Oxford)</a><span class="s">Semiconductor Engineering</span></div></li>
+
+        <li class="day">Sun 13 Dec</li>
+        <li class="row c-security" data-cat="security"><span class="t">security</span><div><a href="https://thezvi.substack.com/p/risk-rises-for-anthropics-model-7">Risk Rises For Anthropic’s Model 7</a><span class="s">Zvi</span></div></li>
+        <li class="row c-models" data-cat="models"><span class="t">models</span><div><a href="https://simonwillison.net/2026/Dec/13/astra-is-a-beast/">GPT-6.3 Astra is a beast at video creation and 3D modeling</a><span class="s">Simon Willison</span></div></li>
+        <li class="row c-tools" data-cat="tools"><span class="t">tools</span><div><a href="https://simonwillison.net/2026/Dec/12/sign-in-with-bluesky/">Sign in with Bluesky for Datasette, plus an introduction to Datasette permissions (Advent Day 12)</a><span class="s">Simon Willison</span></div></li>
+        <li class="row c-opinion" data-cat="opinion"><span class="t">opinion</span><div><a href="https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/">A Language For Nobody</a><span class="s">Armin Ronacher</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- COLOPHON -->
+  <section class="colophon c-neutral" id="colophon">
+    <h2 class="pagehead"><span class="hash">##</span><span class="name">Colophon</span></h2>
+    <p>The Sunday run, from live fetches of every source in the list on Sunday morning. Feeds where they exist, the page itself for Anthropic, Artificial Analysis, Epoch AI, Silicon Data, LMSYS, SGLang, NVIDIA, Thinking Machines, Ramp, American Compute and POWER. Latitude Media&#39;s and Semiconductor Engineering&#39;s feeds stopped mid-week, so the rest of their week came from later feed pages; Utility Dive&#39;s feed held only Wed 16 to Fri 18, and its front page showed nothing older from the week. A Chips and Cheese post and a Willison advent post landed early on Sun 20 and wait for next week. Anything already linked in issue 16 was dropped. Summaries are original, everything links out, and the one direct quote is Nathan Lambert&#39;s. The window is Sun 13 Dec to Sat 19 Dec, in Budapest time.</p>
+    <p>Five caveats. A hundred and ten items were filtered: thirteen OpenAI customer stories, product promotions and reports, nineteen small Willison posts and releases, one Latent Space podcast, six Hugging Face posts, two Anthropic Economic Index releases, one DeepMind roundup, six Latitude Media and six Utility Dive items outside the data-centre line, twenty-five Semiconductor Engineering posts (papers, vendor pieces and reviews) and thirty-one American Compute explainers posted in one batch on Sat 19. Gemini Titanium&#39;s scores, GPT-Live-1.2&#39;s benchmark wins, Skydive&#39;s speed-ups and Mistral&#39;s benchmarks are the vendors&#39; own. Artificial Analysis moved to index v5.1, so this week&#39;s table does not compare with last week&#39;s. Silicon Data sells the indices it cites. The CME and getdeploying pages refused our fetch with a 403, so the futures status and the median list prices were not checked.</p>
+    <div class="figures">
+      <h4>Sources polled</h4>
+      <p class="cap">42 source entries checked · 2 unreachable · 105 wire items. Counts include items relayed through a source.</p>
+      <table class="data">
+        <tr><th>Source</th><th>Kind</th><th>Kept</th></tr>
+        <tr><td>Simon Willison&#39;s Weblog</td><td class="dim">blog</td><td class="num">10</td></tr>
+        <tr><td>Latent Space</td><td class="dim">newsletter and podcast</td><td class="num">10</td></tr>
+        <tr><td>OpenAI News</td><td class="dim">lab</td><td class="num">9</td></tr>
+        <tr><td>vLLM</td><td class="dim">engine blog, feed</td><td class="num">8</td></tr>
+        <tr><td>Latitude Media</td><td class="dim">trade press</td><td class="num">8</td></tr>
+        <tr><td>Hugging Face (blog and daily papers)</td><td class="dim">lab blog</td><td class="num">7</td></tr>
+        <tr><td>Don&#39;t Worry About the Vase (Zvi)</td><td class="dim">newsletter</td><td class="num">7</td></tr>
+        <tr><td>Anthropic News</td><td class="dim">lab, page</td><td class="num">6</td></tr>
+        <tr><td>Epoch AI publications</td><td class="dim">research, page</td><td class="num">6</td></tr>
+        <tr><td>Google DeepMind</td><td class="dim">lab</td><td class="num">4</td></tr>
+        <tr><td>Semiconductor Engineering</td><td class="dim">trade press</td><td class="num">4</td></tr>
+        <tr><td>Utility Dive</td><td class="dim">trade press</td><td class="num">4</td></tr>
+        <tr><td>Interconnects</td><td class="dim">newsletter</td><td class="num">3</td></tr>
+        <tr><td>American Compute</td><td class="dim">vendor blog, page</td><td class="num">2</td></tr>
+        <tr><td>POWER</td><td class="dim">trade press, page</td><td class="num">2</td></tr>
+        <tr><td>Vik&#39;s Newsletter</td><td class="dim">newsletter</td><td class="num">2</td></tr>
+        <tr><td>Ahead of AI</td><td class="dim">newsletter</td><td class="num">1</td></tr>
+        <tr><td>Armin Ronacher</td><td class="dim">blog</td><td class="num">1</td></tr>
+        <tr><td>Hamel Husain</td><td class="dim">blog</td><td class="num">1</td></tr>
+        <tr><td>LMSYS</td><td class="dim">engine blog, page</td><td class="num">1</td></tr>
+        <tr><td>Mistral AI</td><td class="dim">lab</td><td class="num">1</td></tr>
+        <tr><td>NVIDIA inference blog</td><td class="dim">vendor blog, page</td><td class="num">1</td></tr>
+        <tr><td>Platformonomics</td><td class="dim">newsletter</td><td class="num">1</td></tr>
+        <tr><td>SemiAnalysis</td><td class="dim">newsletter</td><td class="num">1</td></tr>
+        <tr><td>SGLang blog</td><td class="dim">engine blog, page</td><td class="num">1</td></tr>
+        <tr><td>Silicon Data blog</td><td class="dim">tracker blog, page</td><td class="num">1</td></tr>
+        <tr><td>Thinking Machines</td><td class="dim">lab, page</td><td class="num">1</td></tr>
+        <tr><td>sglang and torch releases (PyPI)</td><td class="dim">release feed</td><td class="num">2</td></tr>
+        <tr><td>Artificial Analysis (index now v5.1)</td><td class="dim">tracker, page</td><td class="num">updated</td></tr>
+        <tr><td>Silicon Data H100 and B200 indices</td><td class="dim">tracker, page</td><td class="num">updated</td></tr>
+        <tr><td>Epoch AI data-centre tracker (101 sites, 16.4 GW)</td><td class="dim">tracker, page</td><td class="num">updated</td></tr>
+        <tr><td>Import AI (last post 7 Dec), One Useful Thing (30 Nov), Drew Breunig (10 Dec), Eugene Yan (12 Dec), Dwarkesh (2 Dec), Chips and Cheese (26 Nov), Ramp AI Index (Dec index already printed), vllm (8 Dec) and triton (27 Oct, near overdue) releases</td><td class="dim">various</td><td class="num">quiet</td></tr>
+        <tr><td>getdeploying.com/gpu-price-index, cmegroup.com/markets/energy/power/compute-futures.html</td><td class="dim">page</td><td class="num">403</td></tr>
+      </table>
+    </div>
+    <p class="keys"><kbd>j</kbd> <kbd>k</kbd> next / previous story &nbsp; <kbd>o</kbd> open its first source &nbsp; <kbd>w</kbd> wire &nbsp; <kbd>t</kbd> theme</p>
+    <p class="end">the sunday rebase · issue 17 · sun 20 dec 2026 · <code>0 7 * * 0</code> · next run sun 27 dec 2026, 07:00 cet</p>
+  </section>
+</main>
+
+
+<script>
+(function(){
+  var root=document.documentElement;
+
+  /* theme: light by default, manual dark */
+  var themeBtn=document.getElementById('theme');
+  function effectiveTheme(){ return root.getAttribute('data-theme')==='dark' ? 'dark' : 'light'; }
+  function syncTheme(){
+    var dark=effectiveTheme()==='dark';
+    themeBtn.textContent = dark ? '[light]' : '[dark]';
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#1A1B26' : '#F6F4EE';
+  }
+  function toggleTheme(){ root.setAttribute('data-theme', effectiveTheme()==='light' ? 'dark' : 'light'); syncTheme(); }
+  themeBtn.addEventListener('click',toggleTheme);
+  syncTheme();
+
+  /* issue picker: every issue from issues/index.json (written by the deploy workflow), newest first */
+  var pick=document.getElementById('issuePick'), menu=document.getElementById('issueMenu'), issueList=document.getElementById('issueList');
+  var here=decodeURIComponent(location.pathname.split('/').pop());
+  var DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function dayLabel(iso){ var d=new Date(iso+'T12:00:00'); return DAYS[d.getDay()]+' '+d.getDate()+' '+MONTHS[d.getMonth()]+' '+d.getFullYear(); }
+  function renderIssues(issues){
+    issueList.textContent='';
+    issues.forEach(function(it){
+      var li=document.createElement('li'), a=document.createElement('a'), b=document.createElement('b'), s=document.createElement('span');
+      a.href=it.file; b.textContent='Issue '+it.n; s.textContent=dayLabel(it.date);
+      a.appendChild(b); a.appendChild(s);
+      if(it.lead){ var em=document.createElement('em'); em.textContent=it.lead; a.appendChild(em); }
+      if(it.file===here){ a.setAttribute('aria-current','page'); }
+      li.appendChild(a); issueList.appendChild(li);
+    });
+  }
+  function placeMenu(){
+    menu.style.marginLeft='0px'; menu.style.setProperty('--shift','0px');
+    /* layout viewport, not innerWidth: a phone zooms out when something overflows, which would hide the overflow */
+    var r=menu.getBoundingClientRect(), vw=document.documentElement.clientWidth, pad=12, dx=0;
+    if(r.left<pad){ dx=pad-r.left; } else if(r.right>vw-pad){ dx=vw-pad-r.right; }
+    menu.style.marginLeft=dx+'px'; menu.style.setProperty('--shift',dx+'px');
+  }
+  function setMenu(open){
+    menu.hidden=!open; pick.setAttribute('aria-expanded',open?'true':'false');
+    if(open){ placeMenu(); var first=issueList.querySelector('a'); if(first){ first.focus(); } }
+  }
+  pick.addEventListener('click',function(e){ e.stopPropagation(); setMenu(menu.hidden); });
+  document.addEventListener('click',function(e){ if(!menu.hidden && !menu.contains(e.target)){ setMenu(false); } });
+  window.addEventListener('resize',function(){ if(!menu.hidden){ placeMenu(); } });
+  /* a newer issue than this page: hop to it when the reader came in through the front door
+     (which may have been served from a stale cache), otherwise say so above the ticker */
+  function announceNewer(newest){
+    if(!newest || newest.file===here) return;
+    var root=new URL('../',location.href).href;
+    if(document.referrer===root || document.referrer===root+'index.html'){ location.replace(newest.file); return; }
+    var box=document.getElementById('newer'), a=document.createElement('a');
+    a.href=newest.file; a.textContent='read it →';
+    box.textContent='Issue '+newest.n+' is out · '+dayLabel(newest.date)+' · ';
+    box.appendChild(a); box.hidden=false;
+  }
+  /* the CDN caches files for ten minutes; a per-minute key keeps the manifest fresh without hammering it */
+  fetch('index.json?m='+Math.floor(Date.now()/60000))
+    .then(function(r){ return r.ok ? r.json() : Promise.reject(r.status); })
+    .then(function(data){ var issues=data.issues||[]; renderIssues(issues); announceNewer(issues[0]); })
+    .catch(function(){ /* no manifest, e.g. a local file preview: the archive link still works */ });
+
+  /* progress bar */
+  var bar=document.getElementById('progress');
+  function onScroll(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    bar.style.width=(h>0? (window.scrollY/h*100):0)+'%';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  /* wire toggle + filters */
+  var wireBtn=document.getElementById('wireToggle'), wireBody=document.getElementById('wireBody');
+  function setWire(open){
+    wireBody.hidden=!open;
+    wireBtn.setAttribute('aria-expanded',open?'true':'false');
+    wireBtn.textContent=open?'[hide]':'[show 105 items]';
+  }
+  wireBtn.addEventListener('click',function(){ setWire(wireBody.hidden); });
+  var chips=document.querySelectorAll('.filters button');
+  var list=document.querySelector('.wire ul');
+  function filter(cat){
+    var day=null, has=false;
+    Array.prototype.forEach.call(list.children,function(n){
+      if(n.classList.contains('day')){ if(day){day.hidden=!has;} day=n; has=false; }
+      else{ var show=(cat==='all')||(n.dataset.cat===cat); n.hidden=!show; if(show){has=true;} }
+    });
+    if(day){day.hidden=!has;}
+  }
+  function setFilter(cat){
+    chips.forEach(function(x){x.setAttribute('aria-pressed', x.dataset.cat===cat ? 'true':'false');});
+    filter(cat);
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){ setFilter(c.dataset.cat); });
+  });
+
+  /* per-section "more → wire" links: open the wire pre-filtered */
+  document.querySelectorAll('.pagehead .more[data-cat]').forEach(function(m){
+    m.addEventListener('click',function(){
+      setWire(true);
+      setFilter(m.dataset.cat);
+    });
+  });
+
+  /* keyboard: j/k stories, o open source, w wire, t theme */
+  var stories=Array.prototype.slice.call(document.querySelectorAll('[data-story]'));
+  var idx=-1;
+  function focusStory(i){
+    if(i<0||i>=stories.length) return;
+    if(idx>=0) stories[idx].classList.remove('kb');
+    idx=i; var el=stories[idx];
+    el.classList.add('kb');
+    el.scrollIntoView({block:'center'});
+  }
+  document.addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey) return;
+    var tag=(e.target.tagName||'').toLowerCase();
+    if(tag==='input'||tag==='textarea') return;
+    if(!menu.hidden){
+      if(e.key==='Escape'){ setMenu(false); pick.focus(); e.preventDefault(); }
+      else if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+        var links=Array.prototype.slice.call(menu.querySelectorAll('a')), i=links.indexOf(document.activeElement);
+        var n=e.key==='ArrowDown' ? Math.min(i+1,links.length-1) : Math.max(i-1,0);
+        if(links[n]){ links[n].focus(); } e.preventDefault();
+      }
+      return;
+    }
+    if(e.key==='j'){ focusStory(Math.min(idx+1,stories.length-1)); e.preventDefault(); }
+    else if(e.key==='k'){ focusStory(Math.max(idx-1,0)); e.preventDefault(); }
+    else if(e.key==='o'||e.key==='Enter'){
+      if(idx>=0){ var a=stories[idx].querySelector('.related a, .sources a, .meta a, h4 a'); if(a){ window.open(a.href,'_blank','noopener'); } }
+    }
+    else if(e.key==='w'){ setWire(wireBody.hidden); if(!wireBody.hidden){ document.getElementById('wire').scrollIntoView({block:'start'}); } }
+    else if(e.key==='t'){ toggleTheme(); }
+  });
+})();
+</script>
+</body>
+</html>
